@@ -30,6 +30,10 @@ You also need:
 
 The panel has no speaker. Playback is muted unless you add USB or Bluetooth audio and change `AUDIO` in `flow_tv.py`.
 
+## Case
+
+The printable case is [`case/flow-tv-pi-zero-case.3mf`](case/flow-tv-pi-zero-case.3mf). It is a Bambu Studio project with two plates: a back plate and a front frame that leaves the screen open. The saved profile is Bambu Lab A1 mini, 0.4 mm nozzle, PLA, 0.20 mm layers. Open the file in your slicer and print both plates. If you use a different printer, keep the geometry and reslice with that printer's profile.
+
 ## Why it is built this way
 
 A Pi Zero W cannot keep a full browser or a 1080p stream smooth, and this DPI panel does not expose `/dev/dri`, so `mpv` with DRM output has nowhere to draw. The path that holds realtime on the original Zero W is:
@@ -215,3 +219,4 @@ ls ~/flow_clips/*-480.mp4 | wc -l
 | `scripts/prepare_clips.py` | Download and 480x320 transcode, run on a computer. |
 | `boot/mzp351hv00br.txt` | Display timings from the working older panel, for comparison. |
 | `docs/` | Photos and the playback GIF from the desk build. |
+| `case/flow-tv-pi-zero-case.3mf` | Two-plate case, ready to slice and print. |
