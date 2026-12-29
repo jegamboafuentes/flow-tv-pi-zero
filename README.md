@@ -10,6 +10,10 @@ This is the build running on the desk below. Shuffle All is about 48 channels an
 
 ![The same panel playing through a clip](docs/playback.gif)
 
+![The finished unit in the printed case, playing on the desk](docs/desk-case.jpg)
+
+![Google Flow TV over Wi-Fi to the Raspberry Pi Zero W](docs/overview.png)
+
 The clips themselves are not in this repo. Flow TV hosts them, and the prepare script downloads the ones you choose.
 
 ## Hardware
@@ -20,6 +24,8 @@ The desk unit uses these two parts:
 | --- | --- | --- |
 | Board | Raspberry Pi Zero W. 1 GHz single-core ARM11, 512 MB RAM, Wi-Fi, Bluetooth, 40-pin GPIO | [Amazon B0FN4CN7TM](https://www.amazon.com/dp/B0FN4CN7TM) |
 | Screen | iUniker 3.5 inch DPI touchscreen, 480x320, 60 fps, brightness knob. It plugs into the 40-pin header | [Amazon B07H8ZY89H](https://www.amazon.com/dp/B07H8ZY89H) |
+
+![Raspberry Pi Zero with the 3.5 inch screen mounted on the 40-pin header](docs/hardware.jpg)
 
 You also need:
 
@@ -35,6 +41,10 @@ The panel has no speaker. Playback is muted unless you add USB or Bluetooth audi
 The printable case is [`case/flow-tv-pi-zero-case.3mf`](case/flow-tv-pi-zero-case.3mf). It is a Bambu Studio project with two plates: a back plate and a front frame that leaves the screen open. The saved profile is Bambu Lab A1 mini, 0.4 mm nozzle, PLA, 0.20 mm layers. Open the file in your slicer and print both plates. If you use a different printer, keep the geometry and reslice with that printer's profile.
 
 ## Why it is built this way
+
+![System overview: Flow TV, the Python player, the boot service, and the Pi Zero screen](docs/architecture.jpg)
+
+The running player is `flow_tv.py`, started by `flow-tv.service`. It plays local `*-480.mp4` files with ffmpeg and writes the frames to the framebuffer. The overview above is the shape of the build: Google Flow TV, a Python fetch, a service that starts on boot, and the 3.5 inch panel.
 
 A Pi Zero W cannot keep a full browser or a 1080p stream smooth, and this DPI panel does not expose `/dev/dri`, so `mpv` with DRM output has nowhere to draw. The path that holds realtime on the original Zero W is:
 
@@ -218,5 +228,5 @@ ls ~/flow_clips/*-480.mp4 | wc -l
 | `scripts/install_player.sh` | Packages, boot tweaks, and the service, run on the Pi. |
 | `scripts/prepare_clips.py` | Download and 480x320 transcode, run on a computer. |
 | `boot/mzp351hv00br.txt` | Display timings from the working older panel, for comparison. |
-| `docs/` | Photos and the playback GIF from the desk build. |
+| `docs/` | Desk photos, the playback GIF, the hardware photo, and the overview diagrams. |
 | `case/flow-tv-pi-zero-case.3mf` | Two-plate case, ready to slice and print. |
