@@ -1,8 +1,20 @@
 # Flow TV on a Raspberry Pi Zero
 
-A headless player that boots straight into [Google Flow TV](https://labs.google/flow/tv) on a Raspberry Pi Zero W and a 3.5 inch DPI screen. There is no browser and no desktop. The Pi waits for Wi-Fi, then loops local 480x320 clips straight to the framebuffer.
+![Raspberry Pi Zero with the 3.5 inch screen showing Google Flow](docs/hardware.jpg)
 
-This is the build running on the desk below. Shuffle All is about 48 channels and a thousand short clips. The player reshuffles them every loop.
+A Raspberry Pi Zero W and a 3.5 inch screen can sit on a desk and play [Google Flow TV](https://labs.google/flow/tv) by themselves. The board is small enough to hide behind the panel. The screen is 480x320. Once the Pi is powered, it joins Wi-Fi, starts the player, and keeps the clips moving. There is no browser, no desktop, and nothing to click.
+
+The idea is simple. Flow TV lives in the cloud. The little television on the desk only has to receive the pictures and show them.
+
+![Google Flow TV travels over Wi-Fi to the Raspberry Pi Zero W mini TV](docs/overview.png)
+
+On the Pi, a Python script gathers the clip list, a service starts that script on every boot, and the screen shows the result. Shuffle All is about 48 channels and a thousand short clips. The player reshuffles them every loop.
+
+![How the build is put together: Flow TV, the Python script, the boot service, and the screen](docs/architecture.jpg)
+
+The script in this repo is `flow_tv.py`. `flow-tv.service` starts it after the network is up. Playback uses ffmpeg and writes straight to the framebuffer, which is the path this Zero W can keep up with. The clips themselves are not stored in the repo. Flow TV hosts them, and the prepare script downloads the ones you choose.
+
+That is the machine as it sits on the desk. First the bare panel, then the same panel in the printed case.
 
 ![Pi Zero on the desk, under a monitor, playing Flow TV](docs/desk-playing.jpg)
 
@@ -12,9 +24,7 @@ This is the build running on the desk below. Shuffle All is about 48 channels an
 
 ![The finished unit in the printed case, playing on the desk](docs/desk-case.jpg)
 
-![Google Flow TV over Wi-Fi to the Raspberry Pi Zero W](docs/overview.png)
-
-The clips themselves are not in this repo. Flow TV hosts them, and the prepare script downloads the ones you choose.
+The rest of this page is how to build the same thing.
 
 ## Hardware
 
@@ -24,8 +34,6 @@ The desk unit uses these two parts:
 | --- | --- | --- |
 | Board | Raspberry Pi Zero W. 1 GHz single-core ARM11, 512 MB RAM, Wi-Fi, Bluetooth, 40-pin GPIO | [Amazon B0FN4CN7TM](https://www.amazon.com/dp/B0FN4CN7TM) |
 | Screen | iUniker 3.5 inch DPI touchscreen, 480x320, 60 fps, brightness knob. It plugs into the 40-pin header | [Amazon B07H8ZY89H](https://www.amazon.com/dp/B07H8ZY89H) |
-
-![Raspberry Pi Zero with the 3.5 inch screen mounted on the 40-pin header](docs/hardware.jpg)
 
 You also need:
 
@@ -41,10 +49,6 @@ The panel has no speaker. Playback is muted unless you add USB or Bluetooth audi
 The printable case is [`case/flow-tv-pi-zero-case.3mf`](case/flow-tv-pi-zero-case.3mf). It is a Bambu Studio project with two plates: a back plate and a front frame that leaves the screen open. The saved profile is Bambu Lab A1 mini, 0.4 mm nozzle, PLA, 0.20 mm layers. Open the file in your slicer and print both plates. If you use a different printer, keep the geometry and reslice with that printer's profile.
 
 ## Why it is built this way
-
-![System overview: Flow TV, the Python player, the boot service, and the Pi Zero screen](docs/architecture.jpg)
-
-The running player is `flow_tv.py`, started by `flow-tv.service`. It plays local `*-480.mp4` files with ffmpeg and writes the frames to the framebuffer. The overview above is the shape of the build: Google Flow TV, a Python fetch, a service that starts on boot, and the 3.5 inch panel.
 
 A Pi Zero W cannot keep a full browser or a 1080p stream smooth, and this DPI panel does not expose `/dev/dri`, so `mpv` with DRM output has nowhere to draw. The path that holds realtime on the original Zero W is:
 
